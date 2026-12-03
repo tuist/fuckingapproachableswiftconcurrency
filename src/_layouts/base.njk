@@ -104,6 +104,13 @@
   </script>
 </head>
 <body class="{% if dir == 'rtl' %}rtl{% endif %}">
+  {% set banner = runnersBanner[lang] | default(runnersBanner.en) %}
+  <aside class="runners-banner" aria-label="Tuist Runners">
+    <div class="container">
+      <span>{{ banner.text }}</span>
+      <a href="https://tuist.dev/runners?utm_source=fuckingapproachableswiftconcurrency&amp;utm_medium=website&amp;utm_campaign=runners&amp;utm_content=top_banner_{{ lang | default('en') }}">{{ banner.cta }} <span aria-hidden="true">{% if dir == 'rtl' %}←{% else %}→{% endif %}</span></a>
+    </div>
+  </aside>
   <header class="site-header">
     <div class="container">
       <a href="/{{ lang | default('en') }}/" class="logo">{{ logoText | default('Fucking Approachable Swift Concurrency') }}</a>
